@@ -1,0 +1,5 @@
+Scenario,Yearly cost,Hours answering per week,Share of week covered,Revenue lost to unanswered calls per year,Total yearly cost incl. lost revenue,Yearly saving vs human
+Human receptionist,"$67,513.68",38,22.62%,"$43,908.48","$111,422.16",$0.00
+AI receptionist (market average),"$9,368.52",168,100.00%,$0.00,"$9,368.52","$102,053.64"
+AI receptionist (cheapest),"$2,626.80",168,100.00%,$0.00,"$2,626.80","$108,795.36"
+SiteNova AI Starter (first year incl. setup),"$3,137.00",168,100.00%,$0.00,"$3,137.00","$108,285.16"
