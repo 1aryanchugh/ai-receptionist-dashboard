@@ -290,7 +290,11 @@ st.markdown('<div class="sn-section">The results</div>', unsafe_allow_html=True)
 st.caption(f"Australian small business, {calls_per_day} calls a day. Prices as at October 2026.")
 
 col1, col2, col3 = st.columns(3)
-col1.metric("Saved per year with AI", f"${avg_ai['Yearly saving vs human']:,.0f}")
+col1.metric(
+    "Average AI saving per year",
+    f"${avg_ai['Yearly saving vs human']:,.0f}",
+    help="Average across Australian AI receptionist providers, compared with a full-time receptionist. Includes missed-call revenue.",
+)
 col2.metric("A human costs", f"{human['Yearly cost'] / avg_ai['Yearly cost']:.1f}× more")
 col3.metric(
     "Unanswered each week",
@@ -375,7 +379,11 @@ st.caption(f"AI market figures use the {len(ai_prices)} Australian providers wit
 
 # Only the running saving is shown, not SiteNova's own cost line (pricing varies by client)
 months = list(range(13))
-saved = [max(0, human_cost / 12 * m - (SITENOVA_SETUP + SITENOVA_MONTHLY * m)) for m in months]
+# Wages saved + missed-call revenue won back, so month 12 matches the card
+saved = [
+    max(0, (human_cost / 12 + lost_revenue_month) * m - (SITENOVA_SETUP + SITENOVA_MONTHLY * m))
+    for m in months
+]
 
 savings_chart = go.Figure()
 savings_chart.add_scatter(
@@ -397,7 +405,10 @@ savings_chart.update_yaxes(
     range=[0, saved[-1] * 1.2],
 )
 st.plotly_chart(savings_chart, config={"displayModeBar": False})
-st.caption("Compared with a full-time receptionist's total employment cost. Based on SiteNova's Starter plan.")
+st.caption(
+    "Compared with a full-time receptionist: total employment cost plus revenue from calls "
+    "that would otherwise go unanswered. Based on SiteNova's Starter plan."
+)
 
 
 # --- Chart 3: missed-call funnel ---
